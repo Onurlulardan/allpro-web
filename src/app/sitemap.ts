@@ -6,9 +6,11 @@ const paths = ["/", "/hakkimizda", "/hizmetler", "/projeler", "/referanslar", "/
 const units: Unit[] = ["energy", "automation"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
   return units.flatMap((unit) =>
     paths.map((path) => ({
       url: absoluteUrl(unitHref(unit, path)),
+      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: path === "/" ? 1 : 0.7,
     })),

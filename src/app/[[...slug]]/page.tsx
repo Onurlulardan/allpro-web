@@ -7,8 +7,8 @@ import { ProjectsView } from "@/components/site/projects-view";
 import { ReferencesView } from "@/components/site/references-view";
 import { ServicesView } from "@/components/site/services-view";
 import { getHomeData } from "@/db/queries";
-import { organizationJsonLd, pageMetadata } from "@/lib/seo";
-import { type Unit } from "@/lib/units";
+import { pageMetadata, siteJsonLd, absoluteUrl } from "@/lib/seo";
+import { type Unit, unitHref } from "@/lib/units";
 import { notFound } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -94,6 +94,12 @@ export default async function SitePage({
   if (!parsed) notFound();
 
   const data = await getHomeData(parsed.unit);
+  const page = PAGES[parsed.key];
+  const jsonLd = siteJsonLd(data.contact ?? null, {
+    title: page.title(parsed.unit),
+    description: page.description(parsed.unit),
+    url: absoluteUrl(unitHref(parsed.unit, page.path)),
+  });
   const view = {
     home: <HomeView unit={parsed.unit} data={data} />,
     hakkimizda: <AboutView unit={parsed.unit} data={data} />,
@@ -108,7 +114,7 @@ export default async function SitePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationJsonLd(data.contact)),
+          __html: JSON.stringify(jsonLd),
         }}
       />
       <Header unit={parsed.unit} phone={data.contact?.phone} />

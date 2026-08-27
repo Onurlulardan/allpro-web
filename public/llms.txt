@@ -1,0 +1,25 @@
+# ALLPRO Enerji
+
+> ALLPRO Enerji Sanayi Ticaret A.Ş. — İstanbul Ümraniye merkezli endüstriyel elektrik mühendisliği ve otomasyon firması (2023).
+
+## Site
+- Ana hat (Enerji): https://allproenerji.com/
+- Otomasyon hattı: https://allproenerji.com/otomasyon
+- İletişim: https://allproenerji.com/iletisim
+
+## Ne yapar
+ALLPRO, endüstriyel tesisler için elektrik taahhüt, elektrifikasyon, GES EPC, trafo ve saha işleri ile üretim hattı otomasyonu (tasarım, programlama, imalat, devreye alma) sunar. Enerji ve otomasyon ayrı URL'lerde yayınlanır.
+
+## Ofis
+Altınşehir Mahallesi, Adile Sultan Sokak, No:1/3 Ümraniye / İstanbul
+Telefon: +90 545 232 3054
+E-posta: info@allproenerji.com
+Koordinat: 40.99970845, 29.12743295
+
+## Sayfalar
+- / ve /otomasyon — birim ana sayfaları
+- /hakkimizda, /hizmetler, /projeler, /referanslar, /iletisim
+- Aynı yollar /otomasyon önekiyle otomasyon biriminde
+
+## Not
+Admin paneli (/admin) herkese açık içerik değildir. Güncel hizmet ve proje metinleri sitedeki ilgili sayfalardadır.

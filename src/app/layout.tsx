@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Source_Sans_3, Space_Grotesk } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
-import { SITE_NAME } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -23,9 +23,46 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} | Endüstriyel Elektrik ve Otomasyon`,
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "ALLPRO Enerji, endüstriyel tesisler için elektrik mühendisliği, enerji altyapısı ve otomasyon çözümleri sunar.",
-  icons: { icon: "/logo.png" },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "ALLPRO Enerji",
+    "endüstriyel elektrik",
+    "otomasyon",
+    "GES EPC",
+    "trafo",
+    "PLC",
+    "SCADA",
+    "Ümraniye",
+    "İstanbul",
+  ],
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: "ALLPRO Enerji Sanayi Ticaret A.Ş.",
+  category: "engineering",
+  robots: { index: true, follow: true },
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | Endüstriyel Elektrik ve Otomasyon`,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
+  other: {
+    "geo.region": "TR-34",
+    "geo.placename": "Ümraniye, İstanbul",
+    "geo.position": "40.99970845;29.12743295",
+    ICBM: "40.99970845, 29.12743295",
+  },
 };
 
 export default function RootLayout({
