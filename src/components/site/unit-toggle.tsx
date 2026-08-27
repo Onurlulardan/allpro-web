@@ -19,15 +19,18 @@ export function UnitToggle({
 
   return (
     <div
-      className={cn("inline-flex rounded-md bg-white/8 p-1", className)}
+      className={cn(
+        "inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1",
+        className,
+      )}
       role="navigation"
       aria-label="İş birimi"
     >
       <Link
         href={rest === "/" ? "/" : rest}
         className={cn(
-          "rounded-sm px-3 py-1.5 text-sm font-medium",
-          unit === "energy" ? "bg-gold text-navy" : "text-white/70 hover:text-white",
+          "rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200",
+          unit === "energy" ? "bg-gold text-navy" : "text-white/55 hover:text-white",
         )}
       >
         Enerji
@@ -35,10 +38,10 @@ export function UnitToggle({
       <Link
         href={unitHref("automation", rest)}
         className={cn(
-          "rounded-sm px-3 py-1.5 text-sm font-medium",
+          "rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200",
           unit === "automation"
             ? "bg-gold text-navy"
-            : "text-white/70 hover:text-white",
+            : "text-white/55 hover:text-white",
         )}
       >
         Otomasyon

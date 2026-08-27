@@ -111,7 +111,7 @@ export default async function SitePage({
           __html: JSON.stringify(organizationJsonLd(data.contact)),
         }}
       />
-      <Header unit={parsed.unit} />
+      <Header unit={parsed.unit} phone={data.contact?.phone} />
       <main className="flex-1">{view}</main>
       <Footer unit={parsed.unit} />
     </div>

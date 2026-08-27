@@ -1,4 +1,5 @@
 import { type Unit, unitLabel } from "@/lib/units";
+import { Kicker } from "@/components/site/primitives";
 
 export function PageIndex({
   kicker,
@@ -10,12 +11,11 @@ export function PageIndex({
   unit?: Unit;
 }) {
   return (
-    <div className="mb-10 border-b border-white/10 pb-8">
-      <p className="text-sm text-gold">
-        {unit ? `${unitLabel(unit)} · ` : ""}
-        {kicker}
-      </p>
-      <h1 className="mt-3 max-w-3xl text-4xl leading-tight font-semibold tracking-tight md:text-6xl">
+    <div className="mb-4 max-w-3xl border-b border-white/[0.08] pb-10">
+      <Kicker>
+        {unit ? `${unitLabel(unit)} · ${kicker}` : kicker}
+      </Kicker>
+      <h1 className="mt-5 text-4xl leading-[1.08] font-semibold tracking-[-0.03em] md:text-6xl">
         {title}
       </h1>
     </div>

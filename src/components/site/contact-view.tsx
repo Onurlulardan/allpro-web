@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/site/contact-form";
 import { PageIndex } from "@/components/site/page-index";
+import { Kicker, SitePad } from "@/components/site/primitives";
 import type { getHomeData } from "@/db/queries";
 import { type Unit } from "@/lib/units";
 
@@ -7,41 +8,57 @@ type HomeData = Awaited<ReturnType<typeof getHomeData>>;
 
 export function ContactView({ unit, data }: { unit: Unit; data: HomeData }) {
   const contact = data.contact;
+  const tel = contact?.phone
+    ? `tel:+90${contact.phone.replace(/\D/g, "")}`
+    : null;
 
   return (
     <>
-      <section className="px-5 pt-16 pb-4 md:px-10 md:pt-24">
+      <SitePad className="pt-16 pb-2 md:pt-24">
         <PageIndex kicker="İletişim" title="Konuşalım." unit={unit} />
-      </section>
-      <section className="grid border-t border-white/10 lg:grid-cols-12">
-        <div className="border-white/10 px-5 py-12 lg:col-span-7 lg:border-r lg:px-10">
+      </SitePad>
+      <section className="grid border-t border-white/[0.08] lg:grid-cols-12">
+        <div className="border-white/[0.08] px-5 py-12 lg:col-span-7 lg:border-r lg:px-16 lg:py-16">
           <ContactForm unit={unit} />
         </div>
-        <div className="px-5 py-12 lg:col-span-5 lg:px-10">
-          <dl className="space-y-8 text-sm">
+        <div className="px-5 py-12 lg:col-span-5 lg:px-12 lg:py-16">
+        <div className="space-y-9">
             <div>
-              <dt className="text-[11px] tracking-[0.22em] text-gold uppercase">Adres</dt>
-              <dd className="mt-2 text-white/70">{contact?.address}</dd>
+              <Kicker>Adres</Kicker>
+              <p className="mt-3 text-[15px] leading-7 text-white/65">{contact?.address}</p>
             </div>
             <div>
-              <dt className="text-[11px] tracking-[0.22em] text-gold uppercase">Telefon</dt>
-              <dd className="mt-2 text-white/70">
-                {contact?.phone ? `+90 ${contact.phone}` : ""}
-              </dd>
+              <Kicker>Telefon</Kicker>
+              <p className="mt-3 text-[15px] text-white/65">
+                {tel && contact?.phone ? (
+                  <a href={tel} className="transition-colors hover:text-gold">
+                    +90 {contact.phone}
+                  </a>
+                ) : null}
+              </p>
             </div>
             <div>
-              <dt className="text-[11px] tracking-[0.22em] text-gold uppercase">E-posta</dt>
-              <dd className="mt-2 text-white/70">{contact?.email}</dd>
+              <Kicker>E-posta</Kicker>
+              <p className="mt-3 text-[15px] text-white/65">
+                {contact?.email ? (
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="transition-colors hover:text-gold"
+                  >
+                    {contact.email}
+                  </a>
+                ) : null}
+              </p>
             </div>
             <div>
-              <dt className="text-[11px] tracking-[0.22em] text-gold uppercase">Saat</dt>
-              <dd className="mt-2 text-white/70">
+              <Kicker>Saat</Kicker>
+              <p className="mt-3 text-[15px] leading-7 text-white/65">
                 Pzt–Cum 09:00–18:00
                 <br />
                 Cmt 09:00–13:00
-              </dd>
+              </p>
             </div>
-          </dl>
+          </div>
         </div>
       </section>
     </>

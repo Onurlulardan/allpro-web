@@ -16,7 +16,7 @@ export function BrandLogo({
       width={191}
       height={52}
       className={cn(
-        "h-12 w-auto object-contain object-left mix-blend-screen md:h-14",
+        "h-12 w-auto object-contain object-left mix-blend-screen md:h-[52px]",
         className,
       )}
       fetchPriority={priority ? "high" : "auto"}
