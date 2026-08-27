@@ -12,6 +12,10 @@ const MAX_BYTES = 4 * 1024 * 1024;
 type LiveUnit = "ENERGY" | "AUTOMATION";
 const UNIT_MAP = { ENERGY: "energy", AUTOMATION: "automation" } as const;
 
+export function envTrue(name: string) {
+  return ["1", "true", "yes", "on"].includes((process.env[name] ?? "").trim().toLowerCase());
+}
+
 async function liveJson<T>(pathname: string): Promise<T> {
   const res = await fetch(`${LIVE}${pathname}`, { cache: "no-store" });
   if (!res.ok) throw new Error(`${pathname} ${res.status}`);
@@ -38,10 +42,6 @@ function fromBuffer(fileName: string, buffer: Buffer, mimeHint = "image/jpeg") {
   };
 }
 
-const LOCAL_UPLOADS = path.resolve(process.cwd(), "..", "allpronew2", "uploads");
-const LOCAL_IMAGES = path.resolve(process.cwd(), "..", "allpronew2", "public", "images");
-const AUTOMATION_HERO = path.resolve(process.cwd(), "public", "heroes", "automation.jpg");
-
 type LocalFile = { dir: string; file: string };
 
 function listImages(dir: string): LocalFile[] {
@@ -52,23 +52,37 @@ function listImages(dir: string): LocalFile[] {
     .map((file) => ({ dir, file }));
 }
 
-const allLocal = [...listImages(LOCAL_UPLOADS), ...listImages(LOCAL_IMAGES)];
-const photoFiles = allLocal.filter((item) => /\.(jpe?g)$/i.test(item.file));
-const logoFiles = allLocal.filter((item) => /\.(png|webp)$/i.test(item.file));
-
-function readLocal(item: LocalFile) {
-  return fromBuffer(item.file, fs.readFileSync(path.join(item.dir, item.file)));
+function publicRoots() {
+  return [
+    path.join(process.cwd(), "public"),
+    path.join(process.cwd(), "..", "public"),
+  ].filter((dir) => fs.existsSync(dir));
 }
 
-function fetchImage(fileName: string | null | undefined, kind: "photo" | "logo", index: number) {
-  if (fileName?.trim()) {
-    const base = path.basename(fileName);
-    const exact = allLocal.find((item) => item.file === base);
-    if (exact) return readLocal(exact);
+function collectLocalFiles() {
+  const dirs = [
+    path.resolve(process.cwd(), "..", "allpronew2", "uploads"),
+    path.resolve(process.cwd(), "..", "allpronew2", "public", "images"),
+    ...publicRoots().flatMap((root) => [
+      path.join(root, "seed", "photos"),
+      path.join(root, "seed", "logos"),
+      path.join(root, "heroes"),
+    ]),
+  ];
+  const allLocal = dirs.flatMap(listImages);
+  return {
+    allLocal,
+    photoFiles: allLocal.filter((item) => /\.(jpe?g)$/i.test(item.file)),
+    logoFiles: allLocal.filter((item) => /\.(png|webp)$/i.test(item.file)),
+  };
+}
+
+function findNamed(allLocal: LocalFile[], names: string[]) {
+  for (const name of names) {
+    const found = allLocal.find((item) => item.file.toLowerCase() === name.toLowerCase());
+    if (found) return found;
   }
-  const pool = kind === "logo" ? logoFiles : photoFiles;
-  if (!pool.length) return null;
-  return readLocal(pool[index % pool.length]);
+  return null;
 }
 
 function dbUrl() {
@@ -80,28 +94,42 @@ function dbUrl() {
   return fromEnv;
 }
 
-async function main() {
+const TABLE_SQL = [
+  `CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, filename TEXT NOT NULL, mime_type TEXT NOT NULL, data TEXT NOT NULL, size INTEGER NOT NULL, created_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, name TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS hero (id TEXT PRIMARY KEY, unit TEXT NOT NULL UNIQUE, title TEXT NOT NULL, subtitle TEXT NOT NULL, description TEXT NOT NULL, image_id TEXT, years TEXT NOT NULL, project_count TEXT NOT NULL, staff_count TEXT NOT NULL, satisfaction TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS about (id TEXT PRIMARY KEY, unit TEXT NOT NULL UNIQUE, title TEXT NOT NULL, description TEXT NOT NULL, vision TEXT NOT NULL, mission TEXT NOT NULL, image_id TEXT)`,
+  `CREATE TABLE IF NOT EXISTS about_highlights (id TEXT PRIMARY KEY, text TEXT NOT NULL, sort_order INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS services (id TEXT PRIMARY KEY, unit TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL, image_id TEXT, sort_order INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS service_items (id TEXT PRIMARY KEY, service_id TEXT NOT NULL, text TEXT NOT NULL, sort_order INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, unit TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL, year INTEGER NOT NULL, image_id TEXT, sort_order INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS client_references (id TEXT PRIMARY KEY, unit TEXT NOT NULL, title TEXT NOT NULL, logo_id TEXT, sort_order INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS contact (id TEXT PRIMARY KEY, unit TEXT NOT NULL UNIQUE, address TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL, map_location TEXT NOT NULL DEFAULT '', linkedin_url TEXT NOT NULL DEFAULT '', whatsapp_url TEXT NOT NULL DEFAULT '')`,
+  `CREATE TABLE IF NOT EXISTS inquiries (id TEXT PRIMARY KEY, unit TEXT NOT NULL DEFAULT 'energy', name TEXT NOT NULL, company TEXT NOT NULL DEFAULT '', email TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', subject TEXT NOT NULL, message TEXT NOT NULL, created_at INTEGER NOT NULL)`,
+];
+
+export async function seedDatabase(options?: { force?: boolean }) {
+  const force = options?.force === true || envTrue("SEED_FORCE");
   const url = dbUrl();
   const client = createClient({ url });
   const db = drizzle(client, { schema });
-  for (const statement of [
-    `CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, filename TEXT NOT NULL, mime_type TEXT NOT NULL, data TEXT NOT NULL, size INTEGER NOT NULL, created_at INTEGER NOT NULL)`,
-    `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, name TEXT NOT NULL)`,
-    `CREATE TABLE IF NOT EXISTS hero (id TEXT PRIMARY KEY, unit TEXT NOT NULL UNIQUE, title TEXT NOT NULL, subtitle TEXT NOT NULL, description TEXT NOT NULL, image_id TEXT, years TEXT NOT NULL, project_count TEXT NOT NULL, staff_count TEXT NOT NULL, satisfaction TEXT NOT NULL)`,
-    `CREATE TABLE IF NOT EXISTS about (id TEXT PRIMARY KEY, unit TEXT NOT NULL UNIQUE, title TEXT NOT NULL, description TEXT NOT NULL, vision TEXT NOT NULL, mission TEXT NOT NULL, image_id TEXT)`,
-    `CREATE TABLE IF NOT EXISTS about_highlights (id TEXT PRIMARY KEY, text TEXT NOT NULL, sort_order INTEGER NOT NULL DEFAULT 0)`,
-    `CREATE TABLE IF NOT EXISTS services (id TEXT PRIMARY KEY, unit TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL, image_id TEXT, sort_order INTEGER NOT NULL DEFAULT 0)`,
-    `CREATE TABLE IF NOT EXISTS service_items (id TEXT PRIMARY KEY, service_id TEXT NOT NULL, text TEXT NOT NULL, sort_order INTEGER NOT NULL DEFAULT 0)`,
-    `CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, unit TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL, year INTEGER NOT NULL, image_id TEXT, sort_order INTEGER NOT NULL DEFAULT 0)`,
-    `CREATE TABLE IF NOT EXISTS client_references (id TEXT PRIMARY KEY, unit TEXT NOT NULL, title TEXT NOT NULL, logo_id TEXT, sort_order INTEGER NOT NULL DEFAULT 0)`,
-    `CREATE TABLE IF NOT EXISTS contact (id TEXT PRIMARY KEY, unit TEXT NOT NULL UNIQUE, address TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL, map_location TEXT NOT NULL DEFAULT '', linkedin_url TEXT NOT NULL DEFAULT '', whatsapp_url TEXT NOT NULL DEFAULT '')`,
-    `CREATE TABLE IF NOT EXISTS inquiries (id TEXT PRIMARY KEY, unit TEXT NOT NULL DEFAULT 'energy', name TEXT NOT NULL, company TEXT NOT NULL DEFAULT '', email TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', subject TEXT NOT NULL, message TEXT NOT NULL, created_at INTEGER NOT NULL)`,
-  ]) {
+  for (const statement of TABLE_SQL) {
     await client.execute(statement);
   }
 
-  console.log("Canlı siteden içerik çekiliyor…");
+  const existing = await client.execute("select count(*) as c from hero");
+  const heroCount = Number(existing.rows[0]?.c ?? 0);
+  if (!force && heroCount > 0) {
+    console.log("SEED_DATABASE: içerik zaten var, atlandı. Sıfırdan doldurmak için SEED_FORCE=true");
+    return { skipped: true as const };
+  }
 
+  const { allLocal, photoFiles, logoFiles } = collectLocalFiles();
+  console.log(
+    `Seed görsel havuzu: ${photoFiles.length} foto, ${logoFiles.length} logo`,
+  );
+
+  console.log("Canlı siteden içerik çekiliyor…");
   const [heroRes, aboutRes, servicesRes, projectsRes, refsRes, contactRes, highlightsRes] =
     await Promise.all([
       liveJson<{ data: LiveHero[] }>("/api/hero"),
@@ -114,13 +142,27 @@ async function main() {
     ]);
 
   const mediaRows: (typeof schema.media.$inferInsert)[] = [];
-
   let photoIndex = 0;
   let logoIndex = 0;
 
-  function storeImage(fileName: string | null | undefined, kind: "photo" | "logo") {
+  function readLocal(item: LocalFile) {
+    return fromBuffer(item.file, fs.readFileSync(path.join(item.dir, item.file)));
+  }
+
+  function fetchImage(fileName: string | null | undefined, kind: "photo" | "logo") {
+    if (fileName?.trim()) {
+      const base = path.basename(fileName);
+      const exact = allLocal.find((item) => item.file === base);
+      if (exact) return readLocal(exact);
+    }
+    const pool = kind === "logo" ? logoFiles : photoFiles;
+    if (!pool.length) return null;
     const index = kind === "logo" ? logoIndex++ : photoIndex++;
-    const image = fetchImage(fileName, kind, index);
+    return readLocal(pool[index % pool.length]);
+  }
+
+  function storeImage(fileName: string | null | undefined, kind: "photo" | "logo") {
+    const image = fetchImage(fileName, kind);
     if (!image) return null;
     const id = randomUUID();
     mediaRows.push({
@@ -134,9 +176,10 @@ async function main() {
     return id;
   }
 
-  function storeLocalFile(filePath: string) {
-    if (!fs.existsSync(filePath)) return null;
-    const image = fromBuffer(path.basename(filePath), fs.readFileSync(filePath));
+  function storeNamed(names: string[]) {
+    const found = findNamed(allLocal, names);
+    if (!found) return storeImage(names[0], "photo");
+    const image = readLocal(found);
     if (!image) return null;
     const id = randomUUID();
     mediaRows.push({
@@ -149,8 +192,6 @@ async function main() {
     });
     return id;
   }
-
-  console.log("Yerel görseller SQLite'e yazılıyor…");
 
   const heroRows = [];
   for (const row of heroRes.data) {
@@ -163,8 +204,8 @@ async function main() {
       description: row.desc,
       imageId:
         unit === "automation"
-          ? storeLocalFile(AUTOMATION_HERO) ?? storeImage(row.image, "photo")
-          : storeImage(row.image, "photo"),
+          ? storeNamed(["automation.jpg", "project-automation.jpg", "service-automation.jpg"])
+          : storeNamed(["hero-image.jpg", "service-electrical.jpg", "project-energy.jpg"]),
       years: row.years,
       projectCount: row.project_count,
       staffCount: row.staff_count,
@@ -172,7 +213,7 @@ async function main() {
     });
   }
 
-  const aboutImageId = storeImage("about-image.jpg", "photo");
+  const aboutImageId = storeNamed(["about-image.jpg"]);
   const aboutRows = [];
   for (const row of aboutRes.data) {
     aboutRows.push({
@@ -190,12 +231,22 @@ async function main() {
   const itemRows: (typeof schema.serviceItems.$inferInsert)[] = [];
   for (const [index, row] of servicesRes.data.entries()) {
     const id = randomUUID();
+    const title = row.title.toLowerCase();
+    const named = title.includes("otomasyon")
+      ? ["service-automation.jpg"]
+      : title.includes("ges") || title.includes("güneş")
+        ? ["service-electrical.jpg"]
+        : title.includes("trafo")
+          ? ["service-transformer.jpg", "project-transformer.jpg"]
+          : title.includes("güç") || title.includes("panel")
+            ? ["service-panel.jpg", "service-power-quality.jpg"]
+            : ["service-consulting.jpg", "service-electrical.jpg"];
     serviceRows.push({
       id,
       unit: UNIT_MAP[row.businessUnit],
       title: row.title,
       description: row.desc,
-      imageId: storeImage(row.picture, "photo"),
+      imageId: storeNamed(named),
       sortOrder: index,
     });
     row.service_ingredientss?.forEach((item, itemIndex) => {
@@ -210,13 +261,19 @@ async function main() {
 
   const projectRows = [];
   for (const [index, row] of projectsRes.data.entries()) {
+    const title = row.title.toLowerCase();
+    const named = title.includes("otomasyon")
+      ? ["project-automation.jpg"]
+      : title.includes("trafo")
+        ? ["project-transformer.jpg"]
+        : ["project-energy.jpg", "hero-image.jpg"];
     projectRows.push({
       id: randomUUID(),
       unit: UNIT_MAP[row.businessUnit],
       title: row.title.trim(),
       description: row.desc,
       year: row.year,
-      imageId: storeImage(row.image, "photo"),
+      imageId: storeNamed(named),
       sortOrder: row.order ?? index,
     });
   }
@@ -256,7 +313,6 @@ async function main() {
 
   console.log("SQLite yazılıyor…");
 
-  await db.delete(schema.inquiries);
   await db.delete(schema.serviceItems);
   await db.delete(schema.services);
   await db.delete(schema.projects);
@@ -285,9 +341,10 @@ async function main() {
   if (contactRows.length) await db.insert(schema.contact).values(contactRows);
 
   console.log(
-    `Tamam: ${mediaRows.length} görsel, ${serviceRows.length} hizmet, ${projectRows.length} proje, ${referenceRows.length} referans.`,
+    `Seed tamam: ${mediaRows.length} görsel, ${serviceRows.length} hizmet, ${projectRows.length} proje, ${referenceRows.length} referans.`,
   );
   console.log(`Admin: ${adminEmail}`);
+  return { skipped: false as const, media: mediaRows.length };
 }
 
 type LiveHero = {
@@ -345,7 +402,12 @@ type LiveContact = {
   businessUnit: LiveUnit;
 };
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+const invokedDirectly = process.argv.some((arg) =>
+  arg.replaceAll("\\", "/").endsWith("src/db/seed.ts"),
+);
+if (invokedDirectly) {
+  seedDatabase({ force: true }).catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

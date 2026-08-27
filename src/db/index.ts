@@ -28,6 +28,10 @@ export async function getDb() {
   if (!ensured) {
     const { ensureTables } = await import("./ensure");
     await ensureTables();
+    const { envTrue, seedDatabase } = await import("./seed");
+    if (envTrue("SEED_DATABASE")) {
+      await seedDatabase();
+    }
     ensured = true;
   }
   return db;
