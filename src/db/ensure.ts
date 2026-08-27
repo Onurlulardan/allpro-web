@@ -15,6 +15,7 @@ const STATEMENTS = [
 ];
 
 export async function ensureTables() {
+  await db.$client.execute("PRAGMA busy_timeout = 8000");
   for (const statement of STATEMENTS) {
     await db.$client.execute(statement);
   }

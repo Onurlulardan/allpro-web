@@ -23,16 +23,26 @@ const client = createClient({ url });
 export const db = drizzle(client, { schema });
 export { schema };
 
-let ensured = false;
+let initPromise: Promise<void> | null = null;
+
 export async function getDb() {
-  if (!ensured) {
+  if (!initPromise) {
+    initPromise = initialize();
+  }
+  await initPromise;
+  return db;
+}
+
+async function initialize() {
+  try {
     const { ensureTables } = await import("./ensure");
     await ensureTables();
-    const { envTrue, seedDatabase } = await import("./seed");
+    const { envTrue, isNextBuildPhase, seedDatabase } = await import("./seed");
+    if (isNextBuildPhase()) return;
     if (envTrue("SEED_DATABASE")) {
       await seedDatabase();
     }
-    ensured = true;
+  } catch (error) {
+    console.error("[db] initialization failed; site continues without seed", error);
   }
-  return db;
 }

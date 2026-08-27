@@ -5,21 +5,22 @@ import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import * as schema from "./schema";
+import fallbackContent from "./fallback-content.json";
 
-const LIVE = "https://allproenerji.com";
 const MAX_BYTES = 4 * 1024 * 1024;
 
-type LiveUnit = "ENERGY" | "AUTOMATION";
-const UNIT_MAP = { ENERGY: "energy", AUTOMATION: "automation" } as const;
+type Fallback = typeof fallbackContent;
 
 export function envTrue(name: string) {
   return ["1", "true", "yes", "on"].includes((process.env[name] ?? "").trim().toLowerCase());
 }
 
-async function liveJson<T>(pathname: string): Promise<T> {
-  const res = await fetch(`${LIVE}${pathname}`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`${pathname} ${res.status}`);
-  return res.json() as Promise<T>;
+export function isNextBuildPhase() {
+  if (process.env.npm_lifecycle_event === "build") return true;
+  const phase = process.env.NEXT_PHASE ?? "";
+  return (
+    phase.includes("phase-production-build") || phase.includes("phase-development-build")
+  );
 }
 
 function mimeFromName(name: string, fallback: string) {
@@ -44,30 +45,23 @@ function fromBuffer(fileName: string, buffer: Buffer, mimeHint = "image/jpeg") {
 
 type LocalFile = { dir: string; file: string };
 
+function existsDir(dir: string) {
+  return fs.existsSync(/* turbopackIgnore: true */ dir);
+}
+
 function listImages(dir: string): LocalFile[] {
-  if (!fs.existsSync(dir)) return [];
+  if (!existsDir(dir)) return [];
   return fs
-    .readdirSync(dir)
+    .readdirSync(/* turbopackIgnore: true */ dir)
     .filter((file) => /\.(png|jpe?g|webp|gif)$/i.test(file))
     .map((file) => ({ dir, file }));
 }
 
-function publicRoots() {
-  return [
-    path.join(process.cwd(), "public"),
-    path.join(process.cwd(), "..", "public"),
-  ].filter((dir) => fs.existsSync(dir));
-}
-
 function collectLocalFiles() {
   const dirs = [
-    path.resolve(process.cwd(), "..", "allpronew2", "uploads"),
-    path.resolve(process.cwd(), "..", "allpronew2", "public", "images"),
-    ...publicRoots().flatMap((root) => [
-      path.join(root, "seed", "photos"),
-      path.join(root, "seed", "logos"),
-      path.join(root, "heroes"),
-    ]),
+    path.join(process.cwd(), "public", "seed", "photos"),
+    path.join(process.cwd(), "public", "seed", "logos"),
+    path.join(process.cwd(), "public", "heroes"),
   ];
   const allLocal = dirs.flatMap(listImages);
   return {
@@ -108,11 +102,51 @@ const TABLE_SQL = [
   `CREATE TABLE IF NOT EXISTS inquiries (id TEXT PRIMARY KEY, unit TEXT NOT NULL DEFAULT 'energy', name TEXT NOT NULL, company TEXT NOT NULL DEFAULT '', email TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', subject TEXT NOT NULL, message TEXT NOT NULL, created_at INTEGER NOT NULL)`,
 ];
 
+function namedForService(title: string) {
+  const lower = title.toLowerCase();
+  if (lower.includes("otomasyon") || lower.includes("programlama") || lower.includes("simülasyon")) {
+    return ["service-automation.jpg", "project-automation.jpg"];
+  }
+  if (lower.includes("ges") || lower.includes("güneş")) {
+    return ["service-electrical.jpg"];
+  }
+  if (lower.includes("trafo")) {
+    return ["service-transformer.jpg", "project-transformer.jpg"];
+  }
+  if (lower.includes("güç") || lower.includes("panel") || lower.includes("elektrik")) {
+    return ["service-panel.jpg", "service-power-quality.jpg", "service-electrical.jpg"];
+  }
+  return ["service-consulting.jpg", "service-electrical.jpg"];
+}
+
+function namedForProject(title: string) {
+  const lower = title.toLowerCase();
+  if (lower.includes("otomasyon")) return ["project-automation.jpg"];
+  if (lower.includes("trafo")) return ["project-transformer.jpg"];
+  return ["project-energy.jpg", "hero-image.jpg"];
+}
+
+let inFlight: Promise<{ skipped: boolean; media?: number }> | null = null;
+
 export async function seedDatabase(options?: { force?: boolean }) {
+  if (isNextBuildPhase() && options?.force !== true) {
+    console.log("SEED_DATABASE: next build sırasında atlandı, runtime’da çalışacak.");
+    return { skipped: true as const };
+  }
+  if (!inFlight) {
+    inFlight = runSeed(options).finally(() => {
+      inFlight = null;
+    });
+  }
+  return inFlight;
+}
+
+async function runSeed(options?: { force?: boolean }) {
   const force = options?.force === true || envTrue("SEED_FORCE");
   const url = dbUrl();
   const client = createClient({ url });
   const db = drizzle(client, { schema });
+  await client.execute("PRAGMA busy_timeout = 8000");
   for (const statement of TABLE_SQL) {
     await client.execute(statement);
   }
@@ -120,49 +154,39 @@ export async function seedDatabase(options?: { force?: boolean }) {
   const existing = await client.execute("select count(*) as c from hero");
   const heroCount = Number(existing.rows[0]?.c ?? 0);
   if (!force && heroCount > 0) {
-    console.log("SEED_DATABASE: içerik zaten var, atlandı. Sıfırdan doldurmak için SEED_FORCE=true");
+    console.log("SEED_DATABASE: içerik zaten var, atlandı.");
     return { skipped: true as const };
   }
 
-  const { allLocal, photoFiles, logoFiles } = collectLocalFiles();
-  console.log(
-    `Seed görsel havuzu: ${photoFiles.length} foto, ${logoFiles.length} logo`,
-  );
+  if (force) {
+    console.warn(
+      "SEED_FORCE=true: veritabanı silinip yeniden doldurulacak. İlk başarılı seed’den sonra SEED_FORCE=false yapın.",
+    );
+  }
 
-  console.log("Canlı siteden içerik çekiliyor…");
-  const [heroRes, aboutRes, servicesRes, projectsRes, refsRes, contactRes, highlightsRes] =
-    await Promise.all([
-      liveJson<{ data: LiveHero[] }>("/api/hero"),
-      liveJson<{ data: LiveAbout[] }>("/api/about"),
-      liveJson<{ data: LiveService[] }>("/api/services"),
-      liveJson<{ data: LiveProject[] }>("/api/projects"),
-      liveJson<{ data: LiveRef[] }>("/api/referances"),
-      liveJson<{ data: LiveContact[] }>("/api/contact"),
-      liveJson<{ data: { id: number; text: string }[] }>("/api/about_ingredients"),
-    ]);
+  const content = fallbackContent as Fallback;
+  const { allLocal, photoFiles, logoFiles } = collectLocalFiles();
+  console.log(`Seed görsel havuzu: ${photoFiles.length} foto, ${logoFiles.length} logo`);
+  console.log("Seed içeriği paketlenmiş fallback’ten yazılıyor (canlı siteye istek yok).");
 
   const mediaRows: (typeof schema.media.$inferInsert)[] = [];
   let photoIndex = 0;
   let logoIndex = 0;
 
   function readLocal(item: LocalFile) {
-    return fromBuffer(item.file, fs.readFileSync(path.join(item.dir, item.file)));
+    const filePath = path.join(item.dir, item.file);
+    return fromBuffer(item.file, fs.readFileSync(/* turbopackIgnore: true */ filePath));
   }
 
-  function fetchImage(fileName: string | null | undefined, kind: "photo" | "logo") {
-    if (fileName?.trim()) {
-      const base = path.basename(fileName);
-      const exact = allLocal.find((item) => item.file === base);
-      if (exact) return readLocal(exact);
-    }
+  function fetchImage(kind: "photo" | "logo") {
     const pool = kind === "logo" ? logoFiles : photoFiles;
     if (!pool.length) return null;
     const index = kind === "logo" ? logoIndex++ : photoIndex++;
     return readLocal(pool[index % pool.length]);
   }
 
-  function storeImage(fileName: string | null | undefined, kind: "photo" | "logo") {
-    const image = fetchImage(fileName, kind);
+  function storeImage(kind: "photo" | "logo") {
+    const image = fetchImage(kind);
     if (!image) return null;
     const id = randomUUID();
     mediaRows.push({
@@ -178,7 +202,7 @@ export async function seedDatabase(options?: { force?: boolean }) {
 
   function storeNamed(names: string[]) {
     const found = findNamed(allLocal, names);
-    if (!found) return storeImage(names[0], "photo");
+    if (!found) return storeImage("photo");
     const image = readLocal(found);
     if (!image) return null;
     const id = randomUUID();
@@ -193,117 +217,87 @@ export async function seedDatabase(options?: { force?: boolean }) {
     return id;
   }
 
-  const heroRows = [];
-  for (const row of heroRes.data) {
-    const unit = UNIT_MAP[row.businessUnit];
-    heroRows.push({
-      id: randomUUID(),
-      unit,
-      title: row.title,
-      subtitle: row.subtitle,
-      description: row.desc,
-      imageId:
-        unit === "automation"
-          ? storeNamed(["automation.jpg", "project-automation.jpg", "service-automation.jpg"])
-          : storeNamed(["hero-image.jpg", "service-electrical.jpg", "project-energy.jpg"]),
-      years: row.years,
-      projectCount: row.project_count,
-      staffCount: row.staff_count,
-      satisfaction: row.satisfaction,
-    });
-  }
+  const heroRows = content.hero.map((row) => ({
+    id: randomUUID(),
+    unit: row.unit,
+    title: row.title,
+    subtitle: row.subtitle,
+    description: row.desc,
+    imageId:
+      row.unit === "automation"
+        ? storeNamed(["automation.jpg", "project-automation.jpg", "service-automation.jpg"])
+        : storeNamed(["hero-image.jpg", "service-electrical.jpg", "project-energy.jpg"]),
+    years: row.years,
+    projectCount: row.project_count,
+    staffCount: row.staff_count,
+    satisfaction: row.satisfaction,
+  }));
 
   const aboutImageId = storeNamed(["about-image.jpg"]);
-  const aboutRows = [];
-  for (const row of aboutRes.data) {
-    aboutRows.push({
-      id: randomUUID(),
-      unit: UNIT_MAP[row.businessUnit],
-      title: row.title,
-      description: row.desc,
-      vision: row.vision,
-      mission: row.mission,
-      imageId: aboutImageId,
-    });
-  }
+  const aboutRows = content.about.map((row) => ({
+    id: randomUUID(),
+    unit: row.unit,
+    title: row.title,
+    description: row.desc,
+    vision: row.vision,
+    mission: row.mission,
+    imageId: aboutImageId,
+  }));
 
   const serviceRows: (typeof schema.services.$inferInsert)[] = [];
   const itemRows: (typeof schema.serviceItems.$inferInsert)[] = [];
-  for (const [index, row] of servicesRes.data.entries()) {
+  content.services.forEach((row, index) => {
     const id = randomUUID();
-    const title = row.title.toLowerCase();
-    const named = title.includes("otomasyon")
-      ? ["service-automation.jpg"]
-      : title.includes("ges") || title.includes("güneş")
-        ? ["service-electrical.jpg"]
-        : title.includes("trafo")
-          ? ["service-transformer.jpg", "project-transformer.jpg"]
-          : title.includes("güç") || title.includes("panel")
-            ? ["service-panel.jpg", "service-power-quality.jpg"]
-            : ["service-consulting.jpg", "service-electrical.jpg"];
     serviceRows.push({
       id,
-      unit: UNIT_MAP[row.businessUnit],
+      unit: row.unit,
       title: row.title,
       description: row.desc,
-      imageId: storeNamed(named),
+      imageId: storeNamed(namedForService(row.title)),
       sortOrder: index,
     });
-    row.service_ingredientss?.forEach((item, itemIndex) => {
+    row.items.forEach((text, itemIndex) => {
       itemRows.push({
         id: randomUUID(),
         serviceId: id,
-        text: item.text.trim(),
+        text,
         sortOrder: itemIndex,
       });
     });
-  }
+  });
 
-  const projectRows = [];
-  for (const [index, row] of projectsRes.data.entries()) {
-    const title = row.title.toLowerCase();
-    const named = title.includes("otomasyon")
-      ? ["project-automation.jpg"]
-      : title.includes("trafo")
-        ? ["project-transformer.jpg"]
-        : ["project-energy.jpg", "hero-image.jpg"];
-    projectRows.push({
-      id: randomUUID(),
-      unit: UNIT_MAP[row.businessUnit],
-      title: row.title.trim(),
-      description: row.desc,
-      year: row.year,
-      imageId: storeNamed(named),
-      sortOrder: row.order ?? index,
-    });
-  }
-
-  const referenceRows = [];
-  for (const [index, row] of refsRes.data.entries()) {
-    const title = (row.title?.trim() || row.sector?.trim() || "Referans").trim();
-    referenceRows.push({
-      id: randomUUID(),
-      unit: UNIT_MAP[row.businessUnit],
-      title,
-      logoId: storeImage(row.logo, "logo"),
-      sortOrder: row.order ?? index,
-    });
-  }
-
-  const contactRows = contactRes.data.map((row) => ({
+  const projectRows = content.projects.map((row, index) => ({
     id: randomUUID(),
-    unit: UNIT_MAP[row.businessUnit],
-    address: row.adress,
+    unit: row.unit,
+    title: row.title.trim(),
+    description: row.desc,
+    year: row.year,
+    imageId: storeNamed(namedForProject(row.title)),
+    sortOrder: row.sort_order ?? index,
+  }));
+
+  const referenceRows = content.references.map((row, index) => ({
+    id: randomUUID(),
+    unit: row.unit,
+    title: row.title.trim(),
+    logoId: storeImage("logo"),
+    sortOrder: row.sort_order ?? index,
+  }));
+
+  const contactRows = content.contact.map((row) => ({
+    id: randomUUID(),
+    unit: row.unit,
+    address: row.address,
     phone: row.phone.replace(/\s+/g, " ").trim(),
     email: row.email,
     mapLocation: row.map_location.trim(),
     linkedinUrl: row.linkedin_url.trim(),
-    whatsappUrl: row.twitter_url.trim(),
+    whatsappUrl: row.whatsapp_url.trim(),
   }));
 
-  const highlightRows = highlightsRes.data.map((row, index) => ({
+  const highlightRows = content.highlights.map((text, index) => ({
     id: randomUUID(),
-    text: row.text,
+    text,
     sortOrder: index,
   }));
 
@@ -346,61 +340,6 @@ export async function seedDatabase(options?: { force?: boolean }) {
   console.log(`Admin: ${adminEmail}`);
   return { skipped: false as const, media: mediaRows.length };
 }
-
-type LiveHero = {
-  title: string;
-  subtitle: string;
-  desc: string;
-  image: string | null;
-  years: string;
-  project_count: string;
-  staff_count: string;
-  satisfaction: string;
-  businessUnit: LiveUnit;
-};
-
-type LiveAbout = {
-  title: string;
-  desc: string;
-  vision: string;
-  mission: string;
-  businessUnit: LiveUnit;
-};
-
-type LiveService = {
-  title: string;
-  desc: string;
-  picture: string | null;
-  businessUnit: LiveUnit;
-  service_ingredientss?: { text: string }[];
-};
-
-type LiveProject = {
-  title: string;
-  desc: string;
-  image: string | null;
-  year: number;
-  order: number | null;
-  businessUnit: LiveUnit;
-};
-
-type LiveRef = {
-  title: string;
-  sector: string | null;
-  logo: string | null;
-  order: number | null;
-  businessUnit: LiveUnit;
-};
-
-type LiveContact = {
-  adress: string;
-  phone: string;
-  email: string;
-  map_location: string;
-  linkedin_url: string;
-  twitter_url: string;
-  businessUnit: LiveUnit;
-};
 
 const invokedDirectly = process.argv.some((arg) =>
   arg.replaceAll("\\", "/").endsWith("src/db/seed.ts"),

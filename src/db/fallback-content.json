@@ -1,0 +1,628 @@
+{
+  "hero": [
+    {
+      "unit": "energy",
+      "title": "ALLPRO ENERJİ",
+      "subtitle": "Güvenli Enerji Sistemlerinin Mimarı",
+      "desc": "Yüksek kaliteli mühendislik, danışmanlık ve projelendirme çalışmaları ile hizmetinizdeyiz.",
+      "years": "3",
+      "project_count": "27",
+      "staff_count": "4",
+      "satisfaction": "100"
+    },
+    {
+      "unit": "automation",
+      "title": "ALLPRO OTOMASYON",
+      "subtitle": "Endüstriyel Otomasyon Sistemlerindeki Mühendislik Gücü",
+      "desc": "Endüstriyel üretim hatlarının tasarımından sahada devreye alınmasına kadar tüm süreçleri kapsayan uçtan uca mühendislik hizmetleri sunmaktayız.",
+      "years": "9",
+      "project_count": "123",
+      "staff_count": "50",
+      "satisfaction": "100"
+    }
+  ],
+  "about": [
+    {
+      "unit": "energy",
+      "title": "Hakkımızda",
+      "desc": "2023 yılında kurulan ALLPRO, enerji ve endüstriyel otomasyon sistemleri alanlarında faaliyet göstermektedir. \nAllpro Enerji ve Allpro Endüstriyel Otomasyon Sistemleri olarak, endüstriyel tesisler için mühendislik, danışmanlık ve proje yönetimi hizmetleri sunan kalite odaklı bir firmadır. Uzman mühendis kadromuz ve yenilikçi yaklaşımımızla, müşterilerimizin ihtiyaçları doğrultusunda proje bazlı özel çözümler geliştirmekteyiz.\n\nProjelerimizi zamanında ve bütçe dahilinde tamamlayarak müşteri memnuniyeti odaklı çalışmalar yürütmekteyiz.",
+      "vision": "Endüstriyel tesislerde yenilikçi çözümler sunarak, sürdürülebilir bir gelecek için öncü olmak ve müşterilerimize en yüksek kalitede hizmet sunarak alanımızda lider konuma gelmek.",
+      "mission": "Müşterilerimizin ihtiyaçlarına özel, yenilikçi ve sürdürülebilir mühendislik çözümleri sunarak, endüstriyel tesislerin verimliliğini ve güvenliğini artırmak. Etik değerlerimizden ödün vermeden, topluma ve çevreye saygılı projeler geliştirmek."
+    },
+    {
+      "unit": "automation",
+      "title": "Hakkımızda",
+      "desc": "2023 yılında kurulan ALLPRO, enerji ve endüstriyel otomasyon sistemleri alanlarında faaliyet göstermektedir. \nAllpro Enerji ve Allpro Endüstriyel Otomasyon Sistemleri olarak, endüstriyel tesisler için mühendislik, danışmanlık ve proje yönetimi hizmetleri sunan kalite odaklı bir firmadır. Uzman mühendis kadromuz ve yenilikçi yaklaşımımızla, müşterilerimizin ihtiyaçları doğrultusunda proje bazlı özel çözümler geliştirmekteyiz.\nProjelerimizi zamanında ve bütçe dahilinde tamamlayarak müşteri memnuniyeti odaklı çalışmalar yürütmekteyiz.",
+      "vision": "Endüstriyel tesislerde yenilikçi çözümler sunarak, sürdürülebilir bir gelecek için öncü olmak ve müşterilerimize en yüksek kalitede hizmet sunarak alanımızda lider konuma gelmek.",
+      "mission": "Müşterilerimizin ihtiyaçlarına özel, yenilikçi ve sürdürülebilir mühendislik çözümleri sunarak, endüstriyel tesislerin verimliliğini ve güvenliğini artırmak. Etik değerlerimizden ödün vermeden, topluma ve çevreye saygılı projeler geliştirmek."
+    }
+  ],
+  "highlights": [
+    "Yüksek Kalite Standartları",
+    "Uzman Mühendis Kadrosu",
+    "Sürdürülebilir Çözümler",
+    "Müşteri Odaklı Yaklaşım",
+    "Projeye Özel Çözümler"
+  ],
+  "services": [
+    {
+      "unit": "energy",
+      "title": "Elektrik Taahhüt Hizmetleri",
+      "desc": "Endüstriyel tesislerde elektrik sistemlerinin tasarımı, kurulumu ve devreye alınmasını kapsayan profesyonel taahhüt hizmetleri",
+      "items": [
+        "Teknik standartlara ve yönetmeliklere uygun tasarım",
+        "Ekipman ve malzeme tedariki",
+        "Montaj",
+        "İSG standartlarında sahada kurulum",
+        "Sistem devreye alma ve test"
+      ]
+    },
+    {
+      "unit": "energy",
+      "title": "Endüstriyel Otomasyon Hizmetleri",
+      "desc": "Üretim hatlarının verimliliğini artırmak amacıyla kontrol, izleme ve veri toplama sistemlerinin tasarımı ve entegrasyonu",
+      "items": [
+        "Makine ve sistem otomasyonu projelendirme",
+        "PLC ve HMI programlama",
+        "Veri toplama ve izleme / SCADA sistemleri",
+        "Sensör ve enstrümantasyon uygulamaları"
+      ]
+    },
+    {
+      "unit": "energy",
+      "title": "Mühendislik ve Müşavirlik Hizmetleri",
+      "desc": "AG, OG ve YG hat projeleri ile trafo tesisleri için kapsamlı mühendislik ve danışmanlık hizmetleri",
+      "items": [
+        "Teknik standartlara uygun proje tasarımı ve danışmanlık",
+        "Keşif, metraj ve teklif hazırlama",
+        "Proje kontrolü ve uygulama denetimi",
+        "Enerji verimliliği analizi ve tüketim optimizasyonu",
+        "Test, ölçüm ve kabul prosedürlerinin yönetimi",
+        "Teknik raporlama ve belgelendirme"
+      ]
+    },
+    {
+      "unit": "energy",
+      "title": "Elektrifikasyon Hizmetleri",
+      "desc": "Tesisler için enerji dağıtımından aydınlatma ve reaktif güç çözümlerine kadar kapsamlı elektrifikasyon hizmetleri",
+      "items": [
+        "Enerji dağıtım sistemleri kurulumu",
+        "Alçak ve orta gerilim pano tasarımı, kurulumu ve devreye alınması",
+        "Trafo merkezleri ve şalt sahalarının projelendirilmesi",
+        "Endüstriyel alan aydınlatma sistemleri",
+        "Topraklama ve koruma sistemleri uygulamaları",
+        "Elektrik pano tasarımı, imalatı ve montajı",
+        "Güç kalitesi analizleri, harmonik filtreleme ve reaktif güç kompanzasyonu çözümleri"
+      ]
+    },
+    {
+      "unit": "energy",
+      "title": "Servis, Bakım ve Ölçüm Hizmetleri",
+      "desc": "Elektrik sistemlerinin güvenli ve verimli çalışmasını sağlamak için periyodik bakım, arıza giderimi ve ölçüm/test hizmetleri",
+      "items": [
+        "Periyodik bakım çalışmaları",
+        "Arıza tespiti ve sorun giderme",
+        "Ölçüm ve test hizmetleri",
+        "Pano performans ve güvenlik kontrolleri",
+        "Raporlama ve belgelendirme"
+      ]
+    },
+    {
+      "unit": "energy",
+      "title": "Güneş Enerjisi EPC Hizmetleri",
+      "desc": "Güneş enerjisi projelerinde mühendislik, malzeme temini ve kurulum süreçlerini kapsayan kapsamlı EPC hizmetleri",
+      "items": [
+        "GES fizibilite çalışmaları",
+        "Projelendirme ve mühendislik",
+        "Panel ve inverterler dahil tüm malzemelerin tedariki",
+        "Fotovoltaik sistem montaj ve kurulumu",
+        "AG/OG bağlantıları, pano imalatı ve sistem entegrasyonu",
+        "Test, devreye alma ve enerji üretim takibi",
+        "Bakım ve teknik destek"
+      ]
+    },
+    {
+      "unit": "energy",
+      "title": "Şalt Malzeme Tedarik Hizmeti",
+      "desc": "Tesislerin enerji dağıtım ve kontrol ihtiyaçları için kaliteli şalt malzemelerinin tedarik ve satış hizmeti",
+      "items": [
+        "Alçak ve orta gerilim şalt malzeme temini",
+        "Pano ve dağıtım sistemleri için aksesuar ve tamamlayıcı malzemeler",
+        "Teknik destek ve danışmanlık ile doğru ürün seçimi"
+      ]
+    },
+    {
+      "unit": "automation",
+      "title": "Projelendirme Hizmetleri",
+      "desc": "Otomasyonel sistemlerin hayata geçirilmesi için gerekli teknik ve proje yürütme planlarının yapılması, proje teslimine kadar olan süreçte zaman planına uygun proje yürütme çalışmalarının yürütülmesi hizmetidir.",
+      "items": [
+        "Proje zaman planlaması",
+        "Teknik standartlara uygun projelendirme",
+        "Anahtar teslim proje yürütme"
+      ]
+    },
+    {
+      "unit": "automation",
+      "title": "Tasarım & Simülasyon Hizmetleri",
+      "desc": "Endüstriyel ürün veya üretim süreçlerinin dijital ortamda tasarlanması, modellenmesi ve farklı koşullar altında performansının sanal testlerle analiz edilmesi hizmetleridir.",
+      "items": [
+        "Hat tasarımları",
+        "Ekipman tasarımları",
+        "Simülasyon",
+        "Offline cycle çalışmaları"
+      ]
+    },
+    {
+      "unit": "automation",
+      "title": "Programlama Hizmetleri",
+      "desc": "Proses tasarımına uygun şekilde hat içi ekipmanların, robotların ve otomasyon sistemlerinin verimli, güvenli ve istenen şekilde çalışması için gerekli yazılım ve kontrol algoritmalarının oluşturulması hizmetidir.",
+      "items": [
+        "Offline & onsite programlama çalışmaları",
+        "PLC, Robot, HMI, SCADA sistem tasarımları ve programlama"
+      ]
+    },
+    {
+      "unit": "automation",
+      "title": "Mekanik İmalat & Ölçüm Hizmetleri",
+      "desc": "Tasarlanan ekipmanların, mekanik parçaların veya sistemlerin üretimi ile bu parçaların veya ekipmanların üretim sonrası hassasiyet, boyut ve kalite kontrollerinin ileri ölçüm teknikleriyle doğrulanması hizmetleridir.",
+      "items": [
+        "Fikstür, gripper, baza, fens vb. ekipman imalatları",
+        "Konveyör, lift, depolama sistemleri vb. imalatlar",
+        "İmalat sonrası ölçüm ve doğrulma"
+      ]
+    },
+    {
+      "unit": "automation",
+      "title": "Elektriksel Tasarım & İmalat Hizmetleri",
+      "desc": "Tasarlanan ekipman ya da üretim tesisinin ihtiyaç duyduğu elektrik altyapısının tasarlanması, projelendirilmesi ve bu projelere uygun kontrol–dağıtım panolarının üretilip devreye alınması hizmetleridir.",
+      "items": [
+        "E-plan tasarımları",
+        "Pnömatik plan tasarımları",
+        "Malzeme seçimi & tedarik",
+        "Pano imalatı"
+      ]
+    },
+    {
+      "unit": "automation",
+      "title": "Montaj & Saha Kurulumu Hizmetleri",
+      "desc": "Ekipman, üretim hattı veya sistemleri için kurulum alanının hazırlanması, ürünlerin yerinde kurulması, bağlantılarının yapılması ve çalışır hâle getirilmesi hizmetleridir.",
+      "items": [
+        "Layout ölçüm ve ekipman montajı",
+        "Pilot kurulum & deneme",
+        "Saha zemin ve üstyapı çalışmaları",
+        "Fabrika sahasında kurulum"
+      ]
+    },
+    {
+      "unit": "automation",
+      "title": "Test & Devreye Alma Hizmetleri",
+      "desc": "Kurulan sistemlerin doğru, güvenli ve verimli çalıştığının doğrulaması için yapılan fonksiyonel testler, ardından üretim denemelerinin yapılması ve istenilen üretim performans değerlerinin sağlanması hizmetleridir.",
+      "items": [
+        "Dry cycle denemeler",
+        "Parçalı denemeler",
+        "Cycle time çalışmaları",
+        "Test, ölçüm ve raporlama",
+        "Eğitim & CE belgelendirme"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "unit": "energy",
+      "title": "Türkiye’nin Kendi Enerjisini Üreten İlk Yerli Barç Gemisi Projesi",
+      "desc": "Petrol Ofisi Grubu’nun denizcilik sektöründeki markası PO Marine firması için Hon Denizcilik ve firmamız ALLPRO Enerji iş birliğiyle bu yenilikçi proje hayata geçirilmiştir. \nProje kapsamında barç gemisi seyir halindeyken jeneratörden elde ettiği ihtiyaç fazlası enerjiyi bataryada depoluyor. Depolanmış enerji, gemi bekleme pozisyonuna geçtiğinde yeniden jeneratöre gerek kalmadan en az 5 saat boyunca kullanılabiliyor. Bu sayede barcın enerji tüketimi optimize edilerek jeneratörlerin çalışma süresi kısaltılıyor ve enerji verimliliği artırılıyor.",
+      "year": 2024,
+      "sort_order": 0
+    },
+    {
+      "unit": "energy",
+      "title": "Endüstriyel Aydınlatma Projeleri",
+      "desc": "Endüstriyel tip, yüksek tavan armatür ve tüm A.G. dağıtım panoları projeleri çeşitli müşterilerimiz için tamamlanarak hizmete sunulmuştur.",
+      "year": 2023,
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Güneş Enerji Santrali Projesi",
+      "desc": "Manisa'da faaliyet gösteren firmamız için 2251 kWp gücünde güneş enerji santrali kurulumunu gerçekleştirdik. Yıl bazında yaklaşık 227 adet ağacın uzaklaştırdığı karbondioksit miktarına eşit olan 1.505.242 kg karbondioksit salınımını önleyerek  olarak bizler de gelecek için bir adım atılmasına vesile olmanın gururunu yaşıyoruz.",
+      "year": 2025,
+      "sort_order": 2
+    },
+    {
+      "unit": "energy",
+      "title": "Bodrum Güllük Limanı Projesi",
+      "desc": "ALLPRO ENERJİ SAN. TİC. A.Ş. olarak tasarım, imalat ve devreye alımını gerçekleştirdiğimiz projemiz kapsamında 8 set 7,2kV 400A O.G. priz panoları müşterimize teslim edilmiştir.",
+      "year": 2024,
+      "sort_order": 3
+    },
+    {
+      "unit": "energy",
+      "title": "Orta Gerilim Trafo Merkezi Projeleri",
+      "desc": "ALLPRO ENERJİ SAN. TİC. A.Ş. olarak üstlendiğimiz orta gerilim trafo merkezi projelerinden;\nMüşterimizin Çerkezköy'de bulunan tesisine 1250kVA trafo merkezi orta gerilim elektrik işleri firmamız tarafından hizmete sunulmuştur.",
+      "year": 2023,
+      "sort_order": 4
+    }
+  ],
+  "references": [
+    {
+      "unit": "energy",
+      "title": "Adel Kalemcilik",
+      "sort_order": 0
+    },
+    {
+      "unit": "energy",
+      "title": "Artaş İnşaat",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Borusan Lojistik",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Mercedes-Benz Otomotiv",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Petrol Ofisi",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Reysaş Lojistik",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Rolls Royce Otomotiv",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Türkiye Cumhuriyeti Devlet Demiryolları",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Toyota Otomotiv",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Trendyol",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "TrendyolGO",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "HepsiJET",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Honda Otomotiv",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Çaykur",
+      "sort_order": 1
+    },
+    {
+      "unit": "energy",
+      "title": "Askoop",
+      "sort_order": 2
+    },
+    {
+      "unit": "energy",
+      "title": "Canovate Elektronik",
+      "sort_order": 2
+    },
+    {
+      "unit": "energy",
+      "title": "Ekol Lojistik",
+      "sort_order": 2
+    },
+    {
+      "unit": "energy",
+      "title": "Horoz Lojistik",
+      "sort_order": 2
+    },
+    {
+      "unit": "energy",
+      "title": "Rixos Otel",
+      "sort_order": 2
+    },
+    {
+      "unit": "energy",
+      "title": "Toyota İstif Makineleri",
+      "sort_order": 2
+    },
+    {
+      "unit": "energy",
+      "title": "Zeos Denizcilik",
+      "sort_order": 2
+    },
+    {
+      "unit": "energy",
+      "title": "İstanbul Üniversitesi Cerrahpaşa Kampüsü",
+      "sort_order": 2
+    },
+    {
+      "unit": "energy",
+      "title": "Atlaspark AVM",
+      "sort_order": 3
+    },
+    {
+      "unit": "energy",
+      "title": "Aztek Teknoloji",
+      "sort_order": 4
+    },
+    {
+      "unit": "energy",
+      "title": "Bilsan Kauçuk",
+      "sort_order": 5
+    },
+    {
+      "unit": "energy",
+      "title": "Bursa Uludağ Üniversitesi",
+      "sort_order": 7
+    },
+    {
+      "unit": "energy",
+      "title": "Buyaka AVM",
+      "sort_order": 8
+    },
+    {
+      "unit": "energy",
+      "title": "Büdotek Teknopark",
+      "sort_order": 9
+    },
+    {
+      "unit": "energy",
+      "title": "CarrefourSA",
+      "sort_order": 11
+    },
+    {
+      "unit": "energy",
+      "title": "CFG Metro",
+      "sort_order": 12
+    },
+    {
+      "unit": "energy",
+      "title": "Cookshop Restoran",
+      "sort_order": 13
+    },
+    {
+      "unit": "energy",
+      "title": "Çanakkale 18 Mart Üniversitesi",
+      "sort_order": 14
+    },
+    {
+      "unit": "energy",
+      "title": "Darüşşafaka",
+      "sort_order": 15
+    },
+    {
+      "unit": "energy",
+      "title": "Doğruer Group",
+      "sort_order": 16
+    },
+    {
+      "unit": "energy",
+      "title": "Doğtaş Mobilya",
+      "sort_order": 17
+    },
+    {
+      "unit": "energy",
+      "title": "Emlak Konut",
+      "sort_order": 19
+    },
+    {
+      "unit": "energy",
+      "title": "EMS Yapı",
+      "sort_order": 20
+    },
+    {
+      "unit": "energy",
+      "title": "Eurotab Bulaşık Tabletleri",
+      "sort_order": 21
+    },
+    {
+      "unit": "energy",
+      "title": "Evidea",
+      "sort_order": 22
+    },
+    {
+      "unit": "energy",
+      "title": "Eyüp Sabri Tuncer",
+      "sort_order": 23
+    },
+    {
+      "unit": "energy",
+      "title": "Forum İstanbul",
+      "sort_order": 24
+    },
+    {
+      "unit": "energy",
+      "title": "Greif",
+      "sort_order": 25
+    },
+    {
+      "unit": "energy",
+      "title": "Güllük Limanı",
+      "sort_order": 26
+    },
+    {
+      "unit": "energy",
+      "title": "Gürcam Cam",
+      "sort_order": 27
+    },
+    {
+      "unit": "energy",
+      "title": "Haşlak İnşaat",
+      "sort_order": 28
+    },
+    {
+      "unit": "energy",
+      "title": "İkom Bilişim",
+      "sort_order": 30
+    },
+    {
+      "unit": "energy",
+      "title": "İstanbul Medeniyet Üniversitesi",
+      "sort_order": 31
+    },
+    {
+      "unit": "energy",
+      "title": "İşbir Jeneratör",
+      "sort_order": 32
+    },
+    {
+      "unit": "energy",
+      "title": "Kaçkar Yapı İnşaat",
+      "sort_order": 33
+    },
+    {
+      "unit": "energy",
+      "title": "Kızılay",
+      "sort_order": 34
+    },
+    {
+      "unit": "energy",
+      "title": "Kocaman İnşaat",
+      "sort_order": 35
+    },
+    {
+      "unit": "energy",
+      "title": "Krombey",
+      "sort_order": 36
+    },
+    {
+      "unit": "energy",
+      "title": "Lapp Kablo",
+      "sort_order": 37
+    },
+    {
+      "unit": "energy",
+      "title": "Marmara Forum",
+      "sort_order": 38
+    },
+    {
+      "unit": "energy",
+      "title": "MGM Group",
+      "sort_order": 40
+    },
+    {
+      "unit": "energy",
+      "title": "Mikel Coffee",
+      "sort_order": 41
+    },
+    {
+      "unit": "energy",
+      "title": "MTU Motor",
+      "sort_order": 42
+    },
+    {
+      "unit": "energy",
+      "title": "Mustafa Kemal Üniversitesi",
+      "sort_order": 43
+    },
+    {
+      "unit": "energy",
+      "title": "Nehir Lojistik",
+      "sort_order": 44
+    },
+    {
+      "unit": "energy",
+      "title": "Nesa Denizcilik",
+      "sort_order": 45
+    },
+    {
+      "unit": "energy",
+      "title": "Öz Yükselen İnşaat",
+      "sort_order": 46
+    },
+    {
+      "unit": "energy",
+      "title": "Poleks Gıda",
+      "sort_order": 48
+    },
+    {
+      "unit": "energy",
+      "title": "Polifarma İlaç",
+      "sort_order": 49
+    },
+    {
+      "unit": "energy",
+      "title": "Rossmann",
+      "sort_order": 53
+    },
+    {
+      "unit": "energy",
+      "title": "Sebo Kimya",
+      "sort_order": 54
+    },
+    {
+      "unit": "energy",
+      "title": "Setur Turizm",
+      "sort_order": 55
+    },
+    {
+      "unit": "energy",
+      "title": "Starbucks",
+      "sort_order": 56
+    },
+    {
+      "unit": "energy",
+      "title": "Talha Lojistik",
+      "sort_order": 57
+    },
+    {
+      "unit": "energy",
+      "title": "Tat Mühendislik",
+      "sort_order": 58
+    },
+    {
+      "unit": "energy",
+      "title": "Vitol Group",
+      "sort_order": 64
+    },
+    {
+      "unit": "energy",
+      "title": "Vivense Mobilya",
+      "sort_order": 65
+    },
+    {
+      "unit": "energy",
+      "title": "Zan Group",
+      "sort_order": 66
+    }
+  ],
+  "contact": [
+    {
+      "unit": "energy",
+      "address": "Altınşehir Mahallesi, Adile Sultan Sokak, No:1/3 Ümraniye / İstanbul",
+      "phone": "545 232 3054",
+      "email": "info@allproenerji.com",
+      "map_location": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12044.669716508719!2d29.12743295!3d40.99970845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cacf00634f411d%3A0xd766c9b4eec21b!2sALLPRO%20Enerji%20%26%20End%C3%BCstriyel%20Otomasyon%20Sistemleri!5e0!3m2!1str!2str!4v1772619487502!5m2!1str!2str\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "linkedin_url": "https://tr.linkedin.com/company/allproenerji%CC%87",
+      "whatsapp_url": "https://wa.me/5452323054"
+    },
+    {
+      "unit": "automation",
+      "address": "Altınşehir Mahallesi, Adile Sultan Sokak, No:1/3 Ümraniye / İstanbul",
+      "phone": "545 232 30 54",
+      "email": "info@allproenerji.com",
+      "map_location": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12044.669716508719!2d29.12743295!3d40.99970845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cacf00634f411d%3A0xd766c9b4eec21b!2sALLPRO%20Enerji%20%26%20End%C3%BCstriyel%20Otomasyon%20Sistemleri!5e0!3m2!1str!2str!4v1772619487502!5m2!1str!2str\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "linkedin_url": "https://tr.linkedin.com/company/allproenerji%CC%87",
+      "whatsapp_url": "https://wa.me/5452323054"
+    }
+  ]
+}
