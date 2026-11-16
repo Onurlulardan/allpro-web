@@ -26,12 +26,12 @@ export function ReferencesView({ unit, data }: { unit: Unit; data: HomeData }) {
           {data.references.map((item) => (
             <div
               key={item.id}
-              className="flex h-36 flex-col items-center justify-center bg-background px-4 transition-colors hover:bg-surface-hover"
+              className="flex h-44 flex-col items-center justify-center bg-background px-4"
             >
               <MediaImage
                 id={item.logoId}
                 alt={item.title}
-                className="logo-mute h-12 w-full object-contain"
+                className="h-16 w-32 shrink-0 object-contain"
               />
               <p className="mt-3 line-clamp-1 text-center text-[11px] text-white/35">
                 {item.title}
