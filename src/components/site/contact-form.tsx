@@ -78,7 +78,7 @@ export function ContactForm({ unit }: { unit: Unit }) {
             Seçin
           </option>
           {SUBJECTS.map((subject) => (
-            <option key={subject} value={subject} className="bg-[#121a22]">
+            <option key={subject} value={subject} className="bg-card">
               {subject}
             </option>
           ))}
@@ -88,7 +88,7 @@ export function ContactForm({ unit }: { unit: Unit }) {
         <textarea name="message" required rows={6} className={`${field} h-auto py-3`} />
       </Field>
       <label className="flex items-start gap-2.5 text-xs leading-relaxed text-white/40">
-        <input type="checkbox" name="consent" required className="mt-0.5 accent-[#f4b000]" />
+        <input type="checkbox" name="consent" required className="mt-0.5 accent-gold" />
         Kişisel verilerimin dönüş için işlenmesine izin veriyorum.
       </label>
       <button type="submit" disabled={loading} className="btn-gold w-full disabled:opacity-50">

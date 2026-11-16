@@ -11,7 +11,7 @@ export async function Footer({ unit }: { unit: Unit }) {
     : null;
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#080c11]">
+    <footer className="border-t border-white/[0.08] bg-surface-overlay">
       <div className="grid gap-12 px-5 py-16 md:grid-cols-12 md:px-10 lg:px-16">
         <div className="md:col-span-5">
           <BrandLogo className="h-11 md:h-12" />
