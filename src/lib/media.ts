@@ -2,12 +2,12 @@ import { randomUUID } from "node:crypto";
 import { db, getDb } from "@/db";
 import { media } from "@/db/schema";
 
-export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
 export async function saveUpload(file: File | null | undefined) {
   if (!file || file.size === 0) return null;
   if (file.size > MAX_IMAGE_BYTES) {
-    throw new Error("Görsel 4 MB sınırını aşıyor.");
+    throw new Error("Görsel 10 MB sınırını aşıyor.");
   }
   await getDb();
   const buffer = Buffer.from(await file.arrayBuffer());
