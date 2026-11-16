@@ -29,9 +29,9 @@ export default async function AdminHomePage() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="rounded-xl bg-card p-5 ring-1 ring-foreground/10"
+            className="rounded-xl border-l-4 border-gold bg-card p-5 ring-1 ring-foreground/10"
           >
-            <div className="text-3xl font-semibold text-gold">{stat.value}</div>
+            <div className="text-3xl font-semibold text-navy">{stat.value}</div>
             <div className="mt-1 text-sm text-muted-foreground">{stat.label}</div>
           </Link>
         ))}

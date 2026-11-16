@@ -27,7 +27,7 @@ export function Header({ unit, phone }: { unit: Unit; phone?: string | null }) {
   const tel = phoneHref(phone);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#080c11]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-surface-overlay/80 backdrop-blur-xl">
       <div className="flex h-20 items-center gap-5 px-5 md:px-10 lg:px-16">
         <Link href={unitHref(unit, "/")} className="shrink-0" aria-label="Ana sayfa">
           <BrandLogo priority />

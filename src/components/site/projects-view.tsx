@@ -26,7 +26,7 @@ export function ProjectsView({ unit, data }: { unit: Unit; data: HomeData }) {
                 alt={project.title}
                 className="img-zoom absolute inset-0"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080c11]/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-surface-overlay/50 to-transparent" />
               <p className="absolute top-6 left-5 text-sm text-gold md:left-16">
                 {project.year}
               </p>

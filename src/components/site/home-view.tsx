@@ -28,8 +28,8 @@ export function HomeView({ unit, data }: { unit: Unit; data: HomeData }) {
             className="absolute inset-0 h-full w-full object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080c11] via-[#080c11]/78 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080c11] via-transparent to-[#080c11]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-surface-overlay via-surface-overlay/78 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-surface-overlay via-transparent to-surface-overlay/30" />
           <SitePad className="relative flex min-h-[82vh] flex-col justify-end pb-14 pt-28 md:min-h-[88vh] md:pb-20">
             <Kicker>{unitLabel(unit)}</Kicker>
             <h1 className="mt-5 max-w-[18ch] text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] md:text-6xl lg:text-[4.75rem]">
@@ -105,7 +105,7 @@ export function HomeView({ unit, data }: { unit: Unit; data: HomeData }) {
               alt={featured?.title ?? ""}
               className="img-zoom absolute inset-0"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080c11] via-[#080c11]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-surface-overlay via-surface-overlay/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
               <h3 className="text-2xl font-semibold tracking-tight md:text-4xl">
                 {featured?.title}
@@ -192,7 +192,7 @@ export function HomeView({ unit, data }: { unit: Unit; data: HomeData }) {
               {references.slice(0, 18).map((item) => (
                 <div
                   key={item.id}
-                  className="flex h-28 items-center justify-center bg-[#0b1016] px-5 transition-colors hover:bg-[#121820]"
+                  className="flex h-28 items-center justify-center bg-background px-5 transition-colors hover:bg-surface-hover"
                   title={item.title}
                 >
                   <MediaImage

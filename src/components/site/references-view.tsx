@@ -26,7 +26,7 @@ export function ReferencesView({ unit, data }: { unit: Unit; data: HomeData }) {
           {data.references.map((item) => (
             <div
               key={item.id}
-              className="flex h-36 flex-col items-center justify-center bg-[#0b1016] px-4 transition-colors hover:bg-[#121820]"
+              className="flex h-36 flex-col items-center justify-center bg-background px-4 transition-colors hover:bg-surface-hover"
             >
               <MediaImage
                 id={item.logoId}

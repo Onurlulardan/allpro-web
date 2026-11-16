@@ -11,9 +11,13 @@
   --font-heading: var(--font-display), "Space Grotesk", sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
   --color-steel: var(--steel);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,68 +57,76 @@
 }
 
 :root {
-  --gold: #f4b000;
-  --navy: #1a2633;
-  --navy-deep: #121a24;
-  --steel: #31475c;
+  --gold: #febe5c;
+  --navy: #1a2b3d;
+  --steel: #3d4959;
+  --navy-deep: color-mix(in srgb, var(--navy) 72%, black);
+  --gold-hover: color-mix(in srgb, var(--gold) 14%, white);
+  --gold-active: color-mix(in srgb, var(--gold) 12%, black);
+  --surface-overlay: var(--navy-deep);
+  --surface-raised: color-mix(in srgb, var(--navy) 55%, black);
+  --surface-hover: color-mix(in srgb, var(--navy) 48%, black);
   --background: #f6f3ec;
-  --foreground: #1a2633;
+  --foreground: var(--navy);
   --card: #fffcf6;
-  --card-foreground: #1a2633;
+  --card-foreground: var(--navy);
   --popover: #fffcf6;
-  --popover-foreground: #1a2633;
-  --primary: #f4b000;
-  --primary-foreground: #1a2633;
-  --secondary: #1a2633;
+  --popover-foreground: var(--navy);
+  --primary: var(--gold);
+  --primary-foreground: var(--navy);
+  --secondary: var(--navy);
   --secondary-foreground: #f6f3ec;
   --muted: #ece6d8;
-  --muted-foreground: #5b6b78;
-  --accent: #f4e2a8;
-  --accent-foreground: #1a2633;
+  --muted-foreground: color-mix(in srgb, var(--steel) 55%, var(--navy));
+  --accent: color-mix(in srgb, var(--gold) 28%, white);
+  --accent-foreground: var(--navy);
   --destructive: oklch(0.577 0.245 27.325);
   --border: #ddd4c2;
   --input: #ddd4c2;
-  --ring: #f4b000;
-  --chart-1: #f4b000;
-  --chart-2: #1a2633;
-  --chart-3: #31475c;
-  --chart-4: #c48a00;
-  --chart-5: #8a6a12;
+  --ring: var(--gold);
+  --chart-1: var(--gold);
+  --chart-2: var(--navy);
+  --chart-3: var(--steel);
+  --chart-4: color-mix(in srgb, var(--gold) 65%, var(--navy));
+  --chart-5: color-mix(in srgb, var(--steel) 70%, var(--navy));
   --radius: 0.25rem;
-  --sidebar: #1a2633;
+  --sidebar: var(--navy);
   --sidebar-foreground: #f6f3ec;
-  --sidebar-primary: #f4b000;
-  --sidebar-primary-foreground: #1a2633;
-  --sidebar-accent: #243445;
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: var(--navy);
+  --sidebar-accent: color-mix(in srgb, var(--steel) 55%, var(--navy));
   --sidebar-accent-foreground: #f6f3ec;
-  --sidebar-border: #2c3e50;
-  --sidebar-ring: #f4b000;
+  --sidebar-border: color-mix(in srgb, var(--steel) 45%, var(--navy-deep));
+  --sidebar-ring: var(--gold);
 }
 
 .site-public {
-  --background: #0b1016;
+  --background: color-mix(in srgb, var(--navy) 34%, black);
   --foreground: #ebe6da;
-  --card: #121a22;
+  --card: color-mix(in srgb, var(--navy) 28%, black);
   --card-foreground: #ebe6da;
-  --muted: #1a232d;
-  --muted-foreground: #9aa6b2;
-  --border: #24303c;
-  --input: #24303c;
-  --popover: #121a22;
+  --muted: color-mix(in srgb, var(--navy) 24%, black);
+  --muted-foreground: color-mix(in srgb, #ebe6da 62%, var(--steel));
+  --border: color-mix(in srgb, var(--steel) 42%, var(--navy-deep));
+  --input: color-mix(in srgb, var(--steel) 38%, var(--navy-deep));
+  --popover: var(--card);
   --popover-foreground: #ebe6da;
-  --accent: #1d2833;
-  --accent-foreground: #f4b000;
+  --accent: color-mix(in srgb, var(--navy) 20%, black);
+  --accent-foreground: var(--gold);
+  --surface-overlay: color-mix(in srgb, var(--navy) 40%, black);
+  --surface-raised: color-mix(in srgb, var(--navy) 32%, black);
+  --surface-hover: color-mix(in srgb, var(--navy) 28%, black);
   background: var(--background);
   color: var(--foreground);
 }
 
 .site-public ::selection {
-  background: #f4b000;
-  color: #121a24;
+  background: var(--gold);
+  color: var(--navy-deep);
 }
 
 .btn-gold {
-  @apply inline-flex h-12 items-center justify-center bg-gold px-6 text-[13px] font-semibold tracking-[0.02em] text-navy transition-colors duration-200 hover:bg-[#ffc733];
+  @apply inline-flex h-12 items-center justify-center bg-gold px-6 text-[13px] font-semibold tracking-[0.02em] text-navy transition-colors duration-200 hover:bg-gold-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold active:bg-[color:var(--gold-active)] disabled:pointer-events-none disabled:opacity-50;
 }
 
 .btn-line {
